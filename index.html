@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Decision Radar — Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Decision Radar — a new show on decision intelligence. Every episode reads one story through four lenses: Leadership, Value, Trust, Technology. Launching 2026." />
+  <link rel="icon" href="assets/logo/decision-radar-mark.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Decision Radar — Coming Soon" />
+  <meta property="og:description" content="A new show on decision intelligence. Four lenses on every decision — Leadership, Value, Trust, Technology." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== Decision Radar — design tokens (from colors_and_type.css) ===== */
+    :root {
+      --dr-navy-deep: #102347;
+      --dr-navy: #19355F;
+      --dr-navy-mid: #2A5A9E;
+      --dr-navy-light: #6CAFD6;
+      --dr-accent: #F68D1E;
+      --dr-accent-warm: #FFB05A;
+      --dr-dark: #0A1628;
+      --dr-dark-mid: #152238;
+      --dr-dark-card: #1A2A44;
+      --dr-white: #F0F4F8;
+      --dr-grey-light: #C2D0E0;
+      --dr-grey: #8A9BB5;
+
+      --fg-1: var(--dr-white);
+      --fg-2: var(--dr-grey-light);
+      --fg-3: var(--dr-grey);
+
+      --bg-1: var(--dr-dark);
+      --bg-2: var(--dr-dark-mid);
+      --bg-3: var(--dr-dark-card);
+
+      --border-1: rgba(108, 175, 214, 0.10);
+      --border-2: rgba(108, 175, 214, 0.18);
+      --border-strong: rgba(108, 175, 214, 0.30);
+
+      --font-display: 'DM Serif Display', 'Times New Roman', serif;
+      --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: var(--bg-1); }
+    body {
+      font-family: var(--font-sans);
+      color: var(--fg-1);
+      -webkit-font-smoothing: antialiased;
+      /* subtle hero halo per brand foundations */
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 22%, rgba(42,90,158,0.18), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 70% 16%, rgba(246,141,30,0.07), transparent 70%);
+      background-repeat: no-repeat;
+    }
+    .cs-page { max-width: 1200px; margin: 0 auto; }
+
+    /* Top bar */
+    .cs-topbar { padding: 1.6rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .cs-topbar-mark { display: flex; align-items: center; gap: 0.7rem; }
+    .cs-topbar-mark svg { height: 36px; width: auto; display: block; }
+    .cs-topbar-wordmark { font-family: var(--font-display); font-size: 1.25rem; color: var(--fg-1); letter-spacing: -0.01em; }
+    .cs-topbar-wordmark em { font-style: italic; color: var(--dr-accent); }
+    .cs-topbar-meta { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+
+    /* Eyebrow / rule */
+    .cs-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dr-accent); }
+    .cs-rule { width: 64px; height: 1px; background: var(--dr-accent); margin: 1.4rem 0; }
+
+    /* Hero (Variation A — centered editorial) */
+    .cs-hero { padding: 4rem 3rem; text-align: center; }
+    .cs-hero h1 { font-family: var(--font-display); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; color: var(--fg-1); font-size: clamp(3.2rem, 6vw, 5.5rem); }
+    .cs-hero h1 em { font-style: italic; color: var(--dr-accent); }
+    .cs-hero p.lede { font-size: 1.05rem; line-height: 1.7; color: var(--fg-3); max-width: 56ch; margin: 1.5rem auto 0; }
+    .cs-hero .cs-rule { margin-left: auto; margin-right: auto; }
+
+    /* Email signup pill */
+    .cs-signup { display: flex; gap: 0; max-width: 520px; margin: 1.6rem auto 0; border: 1px solid var(--border-strong); border-radius: 100px; overflow: hidden; background: var(--bg-2); }
+    .cs-signup input { flex: 1; min-width: 0; padding: 0.95rem 1.4rem; background: transparent; border: 0; outline: 0; color: var(--fg-1); font-family: var(--font-sans); font-size: 0.95rem; }
+    .cs-signup input::placeholder { color: var(--fg-3); }
+    .cs-signup button { padding: 0 1.6rem; background: var(--dr-accent); color: var(--dr-navy-deep); border: 0; font-family: var(--font-sans); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .cs-signup button:hover { background: var(--dr-accent-warm); }
+    .cs-signup button:disabled { opacity: 0.6; cursor: default; }
+    .cs-signup-note { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); margin-top: 0.7rem; text-align: center; }
+    .cs-signup.done { border-color: var(--dr-accent); justify-content: center; padding: 0.95rem 1.4rem; }
+    .cs-signup.done span { color: var(--dr-accent); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* Four lenses */
+    .cs-lenses { padding: 0 3rem; }
+    .cs-lenses-title { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 1.6rem; text-align: center; }
+    .cs-lenses-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .cs-lens { padding: 1.4rem 1.4rem 1.6rem; background: var(--bg-3); border: 1px solid var(--border-1); border-radius: 12px; position: relative; transition: border-color 0.3s, transform 0.3s; }
+    .cs-lens:hover { border-color: var(--border-2); transform: translateY(-3px); }
+    .cs-lens-portrait { width: 56px; height: 56px; border-radius: 50%; background-size: 113%; background-position: center 16%; background-color: var(--bg-2); border: 2px solid var(--border-2); margin-bottom: 0.9rem; }
+    .cs-lens-name { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-accent); margin-bottom: 0.7rem; }
+    .cs-lens h4 { font-size: 1rem; font-weight: 600; color: var(--fg-1); margin-bottom: 0.2rem; }
+    .cs-lens h4 span { color: var(--fg-3); font-weight: 400; font-size: 0.85em; }
+    .cs-lens p { font-size: 0.82rem; line-height: 1.55; color: var(--fg-3); }
+
+    /* Inquiry form section */
+    .cs-inquire { padding: 5rem 3rem 4rem; border-top: 1px solid var(--border-1); margin-top: 5rem; }
+    .cs-inquire-grid { display: grid; grid-template-columns: 360px 1fr; gap: 4rem; align-items: start; }
+    .cs-inquire-aside h2 { font-family: var(--font-display); font-size: 2.4rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--fg-1); margin: 1rem 0 1.2rem; font-weight: 400; }
+    .cs-inquire-aside h2 em { font-style: italic; color: var(--dr-accent); }
+    .cs-inquire-aside p { font-size: 0.92rem; line-height: 1.7; color: var(--fg-3); }
+
+    .cs-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+    .cs-form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .cs-form-field.full { grid-column: 1 / -1; }
+    .cs-form-field label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
+    .cs-form-field label .req { color: var(--dr-accent); margin-left: 0.2rem; }
+    .cs-form-field input, .cs-form-field textarea {
+      background: var(--bg-3); border: 1px solid var(--border-1); border-radius: 8px;
+      padding: 0.8rem 1rem; color: var(--fg-1); font-family: var(--font-sans); font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s, background 0.2s; width: 100%;
+    }
+    .cs-form-field textarea { min-height: 110px; resize: vertical; }
+    .cs-form-field input:focus, .cs-form-field textarea:focus { border-color: var(--dr-accent); background: rgba(10,22,40,0.7); }
+    .cs-form-field input::placeholder, .cs-form-field textarea::placeholder { color: var(--fg-3); opacity: 0.6; }
+
+    .cs-submit-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .cs-submit { padding: 0.95rem 2.2rem; background: var(--dr-accent); color: var(--dr-navy-deep); border: 0; border-radius: 100px; font-family: var(--font-sans); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .cs-submit:hover { background: var(--dr-accent-warm); transform: translateY(-1px); }
+    .cs-submit:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .cs-fineprint { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+
+    /* Success state */
+    .cs-success { padding: 3rem 2.5rem; background: var(--bg-3); border: 1px solid var(--dr-accent); border-radius: 12px; text-align: left; }
+    .cs-success .check { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--dr-accent); color: var(--dr-navy-deep); align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem; }
+    .cs-success h3 { font-family: var(--font-display); font-size: 1.8rem; color: var(--fg-1); margin-bottom: 0.6rem; font-weight: 400; }
+    .cs-success h3 em { font-style: italic; color: var(--dr-accent); }
+    .cs-success p { font-size: 0.95rem; line-height: 1.65; color: var(--fg-2); }
+    .cs-success p strong { color: var(--fg-1); }
+
+    /* Footer */
+    .cs-foot { padding: 2.5rem 3rem; border-top: 1px solid var(--border-1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .cs-foot-meta { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
+    .cs-foot-meta a { color: var(--fg-3); text-decoration: none; transition: color 0.2s; }
+    .cs-foot-meta a:hover { color: var(--fg-1); }
+
+    .is-hidden { display: none !important; }
+
+    /* Entrance */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.8s cubic-bezier(0.2,0.7,0.2,1) both; }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .cs-topbar, .cs-hero, .cs-lenses, .cs-inquire, .cs-foot { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .cs-lenses-grid { grid-template-columns: repeat(2, 1fr); }
+      .cs-inquire-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 540px) {
+      .cs-lenses-grid { grid-template-columns: 1fr; }
+      .cs-form { grid-template-columns: 1fr; }
+      .cs-topbar-meta { display: none; }
+      .cs-hero { padding-top: 2.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="cs-page cs-a">
+
+    <!-- Top bar -->
+    <div class="cs-topbar fade-up">
+      <div class="cs-topbar-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="385 128 510 530" aria-label="Decision Radar mark">
+          <g fill="#F68D1E">
+            <path d="M807.89,454.97h11.52c7.12-20.79,10.83-42.71,10.83-64.99,0-110.99-89.47-201.28-199.45-201.28h-59.95v10.78h59.95c104.03,0,188.68,85.46,188.68,190.51,0,22.3-3.98,44.2-11.58,64.99Z"></path>
+            <path d="M853.48,391.32c0,21.69-3.17,43.07-9.23,63.65h11.3c5.73-20.61,8.71-41.99,8.71-63.65,0-131.05-105.77-237.67-235.78-237.67h-57.63v10.78h57.63c124.07,0,225.01,101.78,225.01,226.89Z"></path>
+            <path d="M553.85,215.63h12.32v-.49c-4.05,0-8.15,0-12.32,0v.5Z"></path>
+            <path d="M894.28,389.95c0,22.38-2.67,44.22-7.88,64.99h-30.86c5.74-20.57,8.68-41.95,8.68-63.59,0-131.06-105.74-237.67-235.73-237.67h-57.65v-25.25h61.86c144.22,0,261.58,117.36,261.58,261.51Z"></path>
+            <path d="M819.47,389.95c0,22.24-3.94,44.22-11.56,64.99h-17.17c8.08-20.11,12.56-42.02,12.56-64.99,0-96.06-77.35-174.34-172.54-174.34h-59.92v-16.17h59.92c104.07,0,188.7,85.5,188.7,190.51Z"></path>
+            <path d="M853.47,391.35c0,21.64-3.14,43.02-9.22,63.59h-24.85c7.15-20.77,10.82-42.75,10.82-64.99,0-110.95-89.44-201.26-199.46-201.26h-59.92v-24.25h57.65c124.04,0,224.98,101.8,224.98,226.91Z"></path>
+          </g>
+          <g fill="#FFFFFF">
+            <path d="M570.84,199.47v-71.31c-49.86.21-103.2.14-185.12-.14v512.95h87.97V215.23l22.6-.07c12.81,0,22.13-.03,44.2-.03,4.17,0,8.27,0,12.32,0,3.7,0,7.28,0,10.78.01,2.45,0,4.94,0,7.25.01v-15.69Z"></path>
+            <path d="M641.35,313.26c-21.23-.22-42.46-.22-63.58-.11h-7.22v141.7h7.44c21.55.11,43.21.11,64.87,0,5.39,0,9.59-.43,13.15-1.19,34.16-7.22,60.13-41.16,56.79-73.92-3.77-37.61-34.48-66.27-71.44-66.48Z"></path>
+            <path d="M569.04,553.01v87.7c1.53-.07,3.06-.07,4.59-.07,7.44,0,14.81.14,22.05.21,30.18.28,58.97.56,87.97-4.24l-48.96-83.59h-65.65Z"></path>
+            <path d="M886.46,454.69h-95.62c-31.1,48.94-49.38,61.86-61.35,71.81l44.72,76.51c69.65-50,110.81-141.25,112.25-148.32Z"></path>
+          </g>
+        </svg>
+        <span class="cs-topbar-wordmark">Decision <em>Radar</em></span>
+      </div>
+      <div class="cs-topbar-meta">EST. 2026 · LAUNCHING SOON</div>
+    </div>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="cs-eyebrow fade-up">— A new show on decision intelligence —</div>
+      <div class="cs-rule fade-up"></div>
+      <h1 class="fade-up">Decision <em>Radar</em></h1>
+      <p class="lede fade-up">A new show for the people building decision intelligence inside the enterprise. Every episode reads one story through four lenses — Leadership, Value, Trust, Technology — so you walk into the room with the full picture, not the loudest take.</p>
+
+      <!-- Launch-list signup -->
+      <form class="cs-signup fade-up" id="signup-form">
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" />
+        <button type="submit">Notify me</button>
+      </form>
+      <div class="cs-signup-note fade-up" id="signup-note">No spam · One launch email · Unsubscribe anytime</div>
+    </section>
+
+    <!-- Four lenses -->
+    <section class="cs-lenses">
+      <div class="cs-lenses-title">— Four lenses on every decision —</div>
+      <div class="cs-lenses-grid">
+        <div class="cs-lens">
+          <div class="cs-lens-portrait" style="background-image:url(assets/characters/travis.png)"></div>
+          <div class="cs-lens-name">01 · Leadership</div>
+          <h4>Travis <span>· Decision Leader</span></h4>
+          <p>Vision, strategy, operating models, talent, and managing up.</p>
+        </div>
+        <div class="cs-lens">
+          <div class="cs-lens-portrait" style="background-image:url(assets/characters/nina.png)"></div>
+          <div class="cs-lens-name">02 · Value</div>
+          <h4>Nina <span>· Decision Analyst</span></h4>
+          <p>Embedding DI, identifying champions, measuring ROI on the decisions that matter.</p>
+        </div>
+        <div class="cs-lens">
+          <div class="cs-lens-portrait" style="background-image:url(assets/characters/lauren.png)"></div>
+          <div class="cs-lens-name">03 · Trust</div>
+          <h4>Lauren <span>· Decision Steward</span></h4>
+          <p>Decision quality, accountability, regulatory compliance, ethical AI.</p>
+        </div>
+        <div class="cs-lens">
+          <div class="cs-lens-portrait" style="background-image:url(assets/characters/alex.png)"></div>
+          <div class="cs-lens-name">04 · Technology</div>
+          <h4>Alex <span>· Decision Engineer</span></h4>
+          <p>Platform capabilities, vendor evaluation, DI architecture.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advertiser inquiry -->
+    <section class="cs-inquire">
+      <div class="cs-inquire-grid">
+        <aside class="cs-inquire-aside">
+          <div class="cs-eyebrow">— For Advertisers —</div>
+          <h2>Reach decision leaders <em>actively evaluating</em> DI platforms.</h2>
+          <p>Decision Radar puts your message in front of CIOs, CDAOs, and department heads who influence million-dollar technology decisions. Tell us what you're trying to reach and we'll come back with a fit.</p>
+        </aside>
+
+        <form class="cs-form" id="advertiser-form">
+          <div class="cs-form-field">
+            <label>Your name <span class="req">*</span></label>
+            <input required type="text" name="name" placeholder="Jane Doe" />
+          </div>
+          <div class="cs-form-field">
+            <label>Company</label>
+            <input type="text" name="company" placeholder="Acme, Inc." />
+          </div>
+          <div class="cs-form-field full">
+            <label>Work email <span class="req">*</span></label>
+            <input required type="email" name="email" placeholder="jane@acme.com" />
+          </div>
+          <div class="cs-form-field full">
+            <label>What are you trying to reach?</label>
+            <textarea name="goals" placeholder="A few sentences on the audience, message, and timing."></textarea>
+          </div>
+          <div class="cs-submit-row">
+            <span class="cs-fineprint">We read every inquiry · Reply within 2 business days</span>
+            <button type="submit" class="cs-submit">Send inquiry →</button>
+          </div>
+        </form>
+
+        <div class="cs-success is-hidden" id="advertiser-success">
+          <div class="check">✓</div>
+          <h3>Thanks — <em>we'll be in touch.</em></h3>
+          <p>Your inquiry is in the queue. Expect a reply from our partnerships team within two business days at <strong id="advertiser-success-email"></strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="cs-foot">
+      <div class="cs-foot-meta">© 2026 Decision Radar</div>
+      <div class="cs-foot-meta"><a href="mailto:DecisionRadar@gmail.com">PRESS · DECISIONRADAR@GMAIL.COM</a></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       Form delivery
+       Both forms POST to Web3Forms (https://web3forms.com), a free
+       static-friendly relay that emails submissions to the address
+       tied to the access key below.
+       Set WEB3FORMS_KEY to the access key Web3Forms emails to
+       DecisionRadar@gmail.com. Until then, forms fall back to a
+       mailto: to DecisionRadar@gmail.com so nothing is lost.
+       ============================================================ */
+    var WEB3FORMS_KEY = "4b63ed59-f912-460b-94a8-b425dddfb9bb";
+    var DEST_EMAIL = "DecisionRadar@gmail.com";
+    var keyReady = WEB3FORMS_KEY && WEB3FORMS_KEY.indexOf("REPLACE_WITH") === -1;
+
+    function mailtoFallback(subject, fields) {
+      var lines = Object.keys(fields).map(function (k) { return k + ": " + (fields[k] || "—"); });
+      var href = "mailto:" + DEST_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = href;
+    }
+
+    async function deliver(subject, fields) {
+      if (!keyReady) { mailtoFallback(subject, fields); return true; }
+      var payload = Object.assign({
+        access_key: WEB3FORMS_KEY,
+        subject: subject,
+        from_name: "Decision Radar — Coming Soon"
+      }, fields);
+      var res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json();
+      if (!data.success) throw new Error(data.message || "submit failed");
+      return true;
+    }
+
+    /* Launch-list signup */
+    var signupForm = document.getElementById("signup-form");
+    var signupNote = document.getElementById("signup-note");
+    signupForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var email = signupForm.email.value.trim();
+      if (!email) return;
+      var btn = signupForm.querySelector("button");
+      btn.disabled = true;
+      try {
+        await deliver("Decision Radar — new launch-list signup", { email: email, list: "Launch updates" });
+        signupForm.classList.add("done");
+        signupForm.innerHTML = '<span>✓ You’re on the list — ' + email + '</span>';
+        signupNote.textContent = "Thanks — we’ll send one email when we launch.";
+      } catch (err) {
+        btn.disabled = false;
+        signupNote.textContent = "Something went wrong — email us at " + DEST_EMAIL;
+      }
+    });
+
+    /* Advertiser inquiry */
+    var advForm = document.getElementById("advertiser-form");
+    var advSuccess = document.getElementById("advertiser-success");
+    var advSuccessEmail = document.getElementById("advertiser-success-email");
+    advForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var fields = {
+        name: advForm.name.value.trim(),
+        company: advForm.company.value.trim(),
+        email: advForm.email.value.trim(),
+        goals: advForm.goals.value.trim()
+      };
+      if (!fields.name || !fields.email) return;
+      var btn = advForm.querySelector("button");
+      btn.disabled = true;
+      try {
+        await deliver("Decision Radar — advertiser inquiry from " + (fields.company || fields.name), fields);
+        var first = fields.name.split(" ")[0] || "we got it";
+        advSuccess.querySelector("h3").innerHTML = "Thanks, " + first + " — <em>we’ll be in touch.</em>";
+        advSuccessEmail.textContent = fields.email;
+        advForm.classList.add("is-hidden");
+        advSuccess.classList.remove("is-hidden");
+      } catch (err) {
+        btn.disabled = false;
+        alert("Something went wrong sending your inquiry. Please email " + DEST_EMAIL + " directly.");
+      }
+    });
+  </script>
+</body>
+</html>
